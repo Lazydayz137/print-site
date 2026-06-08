@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jito Money Printer ($PRINT) — Asset-Backed Perp Play on Solana</title>
+<meta name="description" content="$PRINT — a Solana meme token anchored to a live JTO perpetuals position on perpad. Real backing, meme energy. The printer is online."/>
+<meta property="og:title" content="Jito Money Printer ($PRINT)"/>
+<meta property="og:description" content="Asset-backed perp play on Solana. Anchored to a live JTO futures position on perpad."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="./og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="./logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#06070b; --bg-soft:#0c0e16;
+  --gold:#f6c945; --gold-2:#ffe08a; --amber:#e8a23b;
+  --green:#27f2a0; --violet:#7c6cff;
+  --ink:#f5f7fb; --muted:#9aa3b8; --faint:#646c80;
+  --line:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.02}
+
+/* animated gradient mesh */
+.mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.b1{width:52vw;height:52vw;left:-10vw;top:-12vw;background:radial-gradient(circle,#caa23a,transparent 62%);animation:drift1 26s ease-in-out infinite}
+.b2{width:46vw;height:46vw;right:-12vw;top:2vw;background:radial-gradient(circle,#1f7d5a,transparent 60%);opacity:.42;animation:drift2 30s ease-in-out infinite}
+.b3{width:40vw;height:40vw;left:18vw;bottom:-16vw;background:radial-gradient(circle,#5b4fcf,transparent 62%);opacity:.30;animation:drift3 34s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vw)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-7vw,9vw)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(6vw,-7vw)}}
+/* grain + vignette */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% -10%,transparent 40%,rgba(0,0,0,.55) 100%)}
+
+.wrap{position:relative;z-index:3;max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(6,7,11,.86),rgba(6,7,11,.42));border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk';font-weight:700;font-size:15px}
+.brand img{height:32px;width:32px;border-radius:9px;object-fit:cover;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(246,201,69,.25)}
+.brand .tk{font-size:12px;color:var(--gold);border:1px solid rgba(246,201,69,.35);background:rgba(246,201,69,.07);padding:2px 9px;border-radius:999px;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600;text-decoration:none;cursor:pointer;border:none;
+  padding:13px 22px;border-radius:13px;font-size:14.5px;letter-spacing:.01em;transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .15s,filter .15s}
+.btn.primary{background:linear-gradient(135deg,var(--gold-2),var(--amber));color:#1d1500;box-shadow:0 8px 30px rgba(246,201,69,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(246,201,69,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}
+.btn.sm{padding:9px 16px;font-size:13px;border-radius:11px}
+
+/* hero */
+header{text-align:center;padding:84px 0 40px;position:relative}
+.halo{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,201,69,.28),transparent 60%);filter:blur(20px);z-index:-1}
+.logo-hero{height:138px;width:138px;border-radius:30px;object-fit:cover;margin:0 auto 26px;display:block;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 70px rgba(246,201,69,.34);animation:float 7s ease-in-out infinite}
+.logo-fb{height:138px;width:138px;border-radius:30px;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;font-size:66px;background:radial-gradient(circle at 50% 35%,rgba(246,201,69,.3),rgba(6,7,11,.4));box-shadow:0 0 0 1px var(--line),0 24px 70px rgba(246,201,69,.3);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);
+  border:1px solid rgba(39,242,160,.3);background:rgba(39,242,160,.06);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(39,242,160,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(39,242,160,.5)}70%{box-shadow:0 0 0 9px rgba(39,242,160,0)}100%{box-shadow:0 0 0 0 rgba(39,242,160,0)}}
+h1{font-size:clamp(44px,8.5vw,92px);font-weight:700;margin-bottom:18px}
+h1 .g{background:linear-gradient(180deg,#fff 18%,var(--gold-2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:600px;margin:0 auto;font-size:clamp(16px,2.3vw,20px);color:var(--muted)}
+.lede b{color:var(--green);font-weight:600}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:30px 0 14px}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);padding:11px 18px;border-radius:14px;min-width:120px}
+.stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.stat .v{font-family:'Space Grotesk';font-weight:600;font-size:16px;margin-top:2px}
+.note{margin-top:18px;font-size:12px;color:var(--faint)}
+
+/* marquee */
+.marq{margin:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq div{display:inline-block;padding:16px 0;animation:scroll 28s linear infinite;font-family:'Space Grotesk';font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.marq b{color:var(--gold);font-weight:600}.marq i{color:var(--green);margin:0 14px;font-style:normal}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:70px 0}
+.eyebrow{display:inline-block;font-family:'Space Grotesk';font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h2{font-size:clamp(28px,5vw,46px);font-weight:700;margin-bottom:20px}
+.big-copy{font-size:clamp(18px,2.6vw,22px);color:#cfd5e3;max-width:720px}
+.pull{margin-top:20px;padding-left:20px;border-left:2px solid var(--gold);font-family:'Space Grotesk';font-weight:600;color:#fff;font-size:clamp(18px,2.6vw,22px)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:28px;backdrop-filter:blur(10px);overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 0%,rgba(246,201,69,.10),transparent 55%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(246,201,69,.32)}
+.card:hover::before{opacity:1}
+.chip{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(246,201,69,.22),rgba(39,242,160,.16));border:1px solid var(--line)}
+.card .n{font-family:'Space Grotesk';font-size:12px;letter-spacing:.12em;color:var(--gold);margin-bottom:8px}
+.card h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+
+.band{position:relative;border:1px solid var(--line);border-radius:26px;padding:42px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(246,201,69,.07),rgba(39,242,160,.05))}
+.band svg{position:absolute;right:-40px;bottom:-30px;width:60%;opacity:.5;pointer-events:none}
+.band .eyebrow{color:var(--gold)}
+
+.faq{display:grid;gap:12px;margin-top:14px}
+details{border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:4px 20px;transition:border-color .2s}
+details[open]{border-color:rgba(246,201,69,.28)}
+summary{cursor:pointer;padding:16px 0;font-family:'Space Grotesk';font-weight:600;list-style:none;font-size:15.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-size:18px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 0 18px;color:var(--muted);font-size:14.5px}
+
+footer{border-top:1px solid var(--line);padding:48px 0 64px;text-align:center}
+.f-cta{margin-bottom:22px}
+.f-links{display:flex;gap:20px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.f-links a{color:var(--gold);text-decoration:none;font-family:'Space Grotesk';font-weight:600;font-size:14px}
+.disc{max-width:760px;margin:0 auto;font-size:12px;color:var(--faint);line-height:1.7}
+.disc b{color:var(--muted)}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:760px){.grid{grid-template-columns:1fr}.nav-in .btn.sm{display:none}section{padding:54px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div><div class="vig"></div>
+
+<nav><div class="nav-in">
+  <div class="brand"><img src="./logo.png" alt="" onerror="this.style.display='none'"><span>Jito Money Printer</span><span class="tk">$PRINT</span></div>
+  <a class="btn primary sm" data-buy href="#buy">Buy $PRINT</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="halo"></div>
+  <img class="logo-hero" src="./logo.png" alt="Jito Money Printer" onerror="this.outerHTML='<div class=&quot;logo-fb&quot;>&#128176;</div>'">
+  <div class="status"><span class="dot"></span> Printer online</div>
+  <h1><span class="g">Jito Money Printer</span></h1>
+  <p class="lede">An asset-backed perp play on Solana. Anchored to a <b>live JTO futures position</b> on perpad. Meme energy, real backing — money printer go brrr.</p>
+  <div class="hero-cta">
+    <a class="btn primary" data-buy href="#buy">&#128424;&#65039; Buy $PRINT on perpad</a>
+    <a class="btn ghost" href="#how">How it works</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Ticker</div><div class="v">$PRINT</div></div>
+    <div class="stat"><div class="k">Chain</div><div class="v">Solana</div></div>
+    <div class="stat"><div class="k">Launchpad</div><div class="v">perpad</div></div>
+    <div class="stat"><div class="k">Backing</div><div class="v">JTO Perps</div></div>
+  </div>
+</div></header>
+
+<div class="marq"><div>
+  <b>Printer online</b><i>&bull;</i>$PRINT<i>&bull;</i>Money printer go brrr<i>&bull;</i>Backed by JTO perps<i>&bull;</i>Solana<i>&bull;</i>perpad<i>&bull;</i>
+  <b>Printer online</b><i>&bull;</i>$PRINT<i>&bull;</i>Money printer go brrr<i>&bull;</i>Backed by JTO perps<i>&bull;</i>Solana<i>&bull;</i>perpad<i>&bull;</i>
+</div></div>
+
+<section class="reveal"><div class="wrap">
+  <span class="eyebrow">The manifesto</span>
+  <h2>Why chase tokens backed by<br>nothing but air?</h2>
+  <p class="big-copy">Jito Money Printer drops a heavy anchor straight into a live JTO futures position. We fused the hyper-viral energy of Solana meme culture with real on-chain derivatives. The machine is calibrated. The strategy is set.</p>
+  <p class="pull">Load your bags or get left at the factory.</p>
+</div></section>
+
+<section id="how" class="reveal"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>Three moving parts. One printer.</h2>
+  <div class="grid">
+    <div class="card"><div class="chip">&#128274;</div><div class="n">01 — Collateral</div><h3>Real backing</h3><p>$PRINT isn't vibes. The token is tied to a live JTO perpetuals position held on perpad — an actual on-chain derivative, not a promise.</p></div>
+    <div class="card"><div class="chip">&#9889;</div><div class="n">02 — Velocity</div><h3>Jito speed</h3><p>Built on Solana and the Jito ecosystem's MEV-driven environment — fast settlement, fast attention, fast presence on the launch feed.</p></div>
+    <div class="card"><div class="chip">&#128424;&#65039;</div><div class="n">03 — The printer</div><h3>Go brrr</h3><p>As the underlying position moves, the bonding curve reacts. Hold the token, respect the printer, watch the chart do its thing.</p></div>
+  </div>
+</div></section>
+
+<section class="reveal"><div class="wrap"><div class="band">
+  <span class="eyebrow">The difference</span>
+  <h2>Backed by an actual JTO perps position</h2>
+  <p class="big-copy">Most meme coins are backed by vibes alone. $PRINT launches on perpad — a launchpad that pairs the bonding-curve meme model with real on-chain leverage — and is anchored to a live JTO futures position. The swagger of a meme, the spine of a real derivative.</p>
+  <div class="hero-cta" style="justify-content:flex-start;margin-bottom:0">
+    <a class="btn primary" data-buy href="#buy">&#128424;&#65039; Fire up the printer</a>
+  </div>
+  <svg viewBox="0 0 400 200" fill="none"><path d="M0 160 C60 60 120 180 180 110 S320 20 400 90" stroke="url(#g)" stroke-width="3"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="0"><stop stop-color="#f6c945"/><stop offset="1" stop-color="#27f2a0"/></linearGradient></defs></svg>
+</div></div></section>
+
+<section class="reveal"><div class="wrap">
+  <span class="eyebrow">FAQ</span>
+  <h2>The fine print, in plain English</h2>
+  <div class="faq">
+    <details><summary>What is $PRINT?</summary><p>A Solana meme token launched on perpad, themed on the "money printer go brrr" meme and anchored to a live JTO perpetuals position. A culture play with real backing behind it.</p></details>
+    <details><summary>Where do I buy it?</summary><p>Directly on perpad (perpad.fun). Use the official link on this page and the pinned post on X — the official contract is GfAk9PEnmEKkS9SR1tDWhjizgtU1ii2Sh9T1xHXv44rq — verify it before buying to dodge copycats.</p></details>
+    <details><summary>Team allocations or insiders?</summary><p>Bootstrapped on the open feed. Verify supply, holders, and the position on-chain yourself — don't take anyone's word for it, including this page.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="f-cta"><a class="btn primary" data-buy href="#buy">&#128424;&#65039; Buy $PRINT on perpad</a></div>
+  <div class="f-links"><a data-x href="#">X / Twitter</a><a data-buy href="#buy">perpad</a></div>
+</div></footer>
+
+<script>
+// scroll reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// link config — paste real links at launch
+var PERPPAD_URL="https://perpad.fun/token/f1bcd91d-ad91-47fd-8f16-266040ed2e75";var X_URL="https://x.com/JitoPrinter";
+document.querySelectorAll('[data-buy]').forEach(function(a){if(PERPPAD_URL){a.href=PERPPAD_URL;a.target="_blank";a.rel="noopener";}else{a.textContent="\ud83d\udda8\ufe0f Launching soon";a.href=X_URL;a.target="_blank";a.rel="noopener";}});
+document.querySelectorAll('[data-x]').forEach(function(a){a.href=X_URL;a.target="_blank";a.rel="noopener";});
+</script>
+</body>
+</html>
